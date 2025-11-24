@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simulasi GFS + MapReduce — WordCount</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>Simulasi GFS + MapReduce — WordCount</h1>
+        <p class="lead">
+          Masukkan teks (tugas, esai, log) → chunking (GFS) → map → shuffle →
+          reduce → hasil frekuensi kata.
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Input / Upload</h2>
+          <textarea
+            id="inputText"
+            placeholder="Tempelkan teks tugas / esai di sini (satu atau beberapa paragraf)"
+          ></textarea>
+
+          <div class="row">
+            <label for="chunkSize">Chunk size (baris per chunk)</label>
+            <input id="chunkSize" type="number" min="1" value="5" />
+            <label for="topN">Tampilkan top</label>
+            <input id="topN" type="number" min="1" value="20" />
+          </div>
+
+          <div class="row">
+            <input id="fileInput" type="file" accept=".txt" />
+            <button id="btnGenerate">Isi Contoh</button>
+            <button id="btnProcess" class="primary">Proses (MapReduce)</button>
+            <button id="btnClear">Bersihkan</button>
+          </div>
+
+          <p class="muted">
+            Format: teks biasa. Tokenisasi: pemisahan berdasarkan
+            non-alfanumerik. Kata dikonversi ke huruf kecil.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Simulasi GFS — Chunks</h2>
+          <div id="gfsGrid" class="gfs-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Hasil Map (intermediate key-value)</h2>
+          <pre id="mapOut" class="mono"></pre>
+        </div>
+
+        <div class="card">
+          <h2>Hasil Reduce (word → count)</h2>
+          <div class="controls">
+            <button id="btnExport" class="small">Export CSV</button>
+          </div>
+          <div id="reduceList" class="reduce-list"></div>
+        </div>
+      </section>
+
+      <footer>
+        <small
+          >Simulasi edukasi — bukan produksi. Untuk laporan tugas, lampirkan
+          repo & screenshot hasil.</small
+        >
+      </footer>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
